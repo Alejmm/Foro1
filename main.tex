@@ -1,0 +1,78 @@
+\documentclass[12pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{url}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1ex}
+\renewcommand{\baselinestretch}{1.0}
+
+% Título sin número y sin sangría
+\titleformat{\section}[block]{\bfseries}{\thesection.}{1em}{}
+
+\begin{document}
+
+\begin{center}
+\textbf{\MakeUppercase{DESARROLLO CON IMPLEMENTACIÓN DE BUENAS PRÁCTICAS EN EL DESARROLLO DE APLICACIONES}}\\[1ex]
+\textit{C. A. Melgar Ordoñez}\\
+\textit{7690-21-8342 Universidad Mariano Gálvez de Guatemala}\\
+\textit{Seminario de Tecnologías de Información}\\
+\textit{cmelgaro@miumg.edu.gt}
+\end{center}
+
+\vspace{1em}
+
+\section*{Resumen}
+
+El presente trabajo reúne un conjunto de buenas prácticas aplicadas al desarrollo de aplicaciones reactivas, basándose en los principios fundamentales para que puedan garantizar que sea un sistema sea progresivo y eficientes. Identificando así prácticas clave como la programación orientada a eventos, el uso de backpressure para control de flujo, la tolerancia a fallos y errores por medio de patrones de resiliencia, también así como el monitoreo constante del comportamiento de la aplicación en tiempo real. Se incluye la importancia de aplicar arquitectura limpia y pruebas reactivas que permitan validar la respuesta del sistema ante distintas cargas. Como resultado, se establece un marco de referencia práctico que contribuye a la mejora del rendimiento, la disponibilidad y la mantenibilidad de aplicaciones modernas, en especial aquellas desarrolladas en entornos distribuidos o basados en microservicios que hoy en día son muy utilizados. Este documento representa una guía para estudiantes y desarrolladores interesados en construir sistemas altamente responsivos y preparados para entornos dinámicos y exigentes a como se maneja en la nueva era de las aplicaciones.
+
+\textbf{Palabras clave:} desarrollo reactivo, programación asincrónica, resiliencia, aplicaciones escalables, buenas prácticas.
+
+\section*{Desarrollo del tema}
+
+El desarrollo de aplicaciones reactivas ha tomado importancia significativa en la ingeniería de software moderna y actual, principalmente por la necesidad de crear sistemas altamente disponibles, escalables y resilientes. Una aplicación reactiva no se limita únicamente a responder a los eventos del usuario, sino que está diseñada para mantenerse funcional bajo condiciones de carga variable, fallos parciales del sistema, o cambios inesperados en el entorno. Esta filosofía se encuentra sintetizada en el Manifiesto Reactivo, que define cuatro principios esenciales: capacidad de respuesta (responsive), resiliencia (resilient), elasticidad (elastic) y orientación a mensajes ({message-driven).
+
+Uno de los pilares fundamentales en estas aplicaciones es la programación asincrónica orientada a eventos. A diferencia de los enfoques secuenciales tradicionales, en una arquitectura reactiva los eventos se manejan mediante flujos no bloqueantes, lo que permite liberar recursos del sistema y aumentar la eficiencia. Este modelo es implementado mediante librerías como RxJava, Project Reactor, Akka, o RxJS, dependiendo del lenguaje y del entorno de desarrollo.
+
+El principio de backpressure o control de flujo es otra práctica esencial aplicada en sistemas donde múltiples componentes se comunican de forma asincrónica, es importante evitar la sobrecarga en el consumidor de datos. Este uso de flujos reactivos permite que el consumidor regule la cantidad de información que está preparado para procesar, mejorando la estabilidad del sistema, reduciendo fallos por saturación evitando así errores en su ejecución.
+
+En el ámbito de la resiliencia, las buenas prácticas incluyen la adopción de patrones de diseño como el Circuit Breaker, Retry, Bulkhead y Fallback, los cuales permiten que la aplicación degrade su funcionalidad de manera controlada en caso de errores, manteniéndose operativa. Frameworks como Resilience4j o Hystrix ofrecen soporte directo para estos patrones, permitiendo su integración con mínima complejidad.
+
+La elasticidad, por su parte, requiere que las aplicaciones sean capaces de escalar horizontalmente, es decir, aumentar o disminuir sus instancias según la demanda. Para facilitar este comportamiento, es recomendable implementar las aplicaciones como microservicios desacoplados, desplegables en contenedores y orquestados con herramientas como Kubernetes. Esto permite maximizar la disponibilidad del sistema ante picos de carga, sin sacrificar rendimiento o recursos.
+
+Otra práctica clave es la observabilidad, que permite conocer en tiempo real el estado interno del sistema. Esto se logra mediante logs estructurados, métricas de rendimiento y trazas distribuidas. Soluciones utilizando tableros como Grafana, Prometheus, Zipkin o OpenTelemetry permiten implementar sistemas de monitoreo capaces de detectar anomalías, facilitar auditorías y anticipar fallos críticos.
+
+Finalmente, las pruebas en aplicaciones reactivas también exigen un enfoque distinto a aplicar. Las pruebas unitarias y de integración deben considerar la concurrencia, la variabilidad del flujo de datos y la asincronía. Herramientas como TestContainers, Reactor Test, o Mockito adaptado a flujos permiten validar los escenarios reales a los que se enfrenta una aplicación en producción.
+
+Un ejemplo concreto del uso exitoso de estas prácticas se encuentra en plataformas de streaming como Netflix. Esta empresa adoptó una arquitectura de microservicios basada en principios reactivos para poder escalar dinámicamente y responder a millones de peticiones simultáneas por segundo. Utilizando tecnologías como Spring WebFlux (en el backend) y RxJava, lograron implementar servicios no bloqueantes y altamente tolerantes a fallos. Además, integraron Hystrix para la gestión de circuitos de interrupción, y emplearon Ribbon y Eureka para el balanceo de carga y descubrimiento de servicios. En el monitoreo, adoptaron herramientas como Atlas (propio de Netflix) y Grafana, permitiendo una observabilidad completa de los sistemas en tiempo real.
+
+Este caso demuestra cómo una adopción disciplinada de buenas prácticas reactivas, junto con herramientas adecuadas, puede transformar radicalmente la experiencia del usuario final donde se obtiene la satisfacción, garantizando una entrega de contenido rápida, confiable y estable incluso bajo una carga extrema. Así, las aplicaciones reactivas se posicionan como una solución madura para sistemas modernos que requieren eficiencia, resiliencia y capacidad de escalar globalmente.
+
+\section*{Observaciones y comentarios}
+
+La implementación para obtener aplicaciones reactivas exige un cambio de paradigma significativo en la forma de diseñar y mantener sistemas modernos. Está implementación puede implicar una curva de aprendizaje inicial y una mayor complejidad técnica, los beneficios obtenidos en rendimiento, resiliencia y escalabilidad justifican ampliamente su adopción. Es recomendable que las instituciones integren estos conceptos dentro de sus programas, para preparar a los futuros ingenieros en el diseño de soluciones robustas, sostenibles y alineadas con las necesidades reales de la industria tecnológica actual.
+
+\section*{Conclusiones}
+
+1. Las aplicaciones reactivas permiten construir sistemas altamente eficientes, tolerantes a fallos y escalables.\\
+2. El uso de flujos no bloqueantes y patrones de resiliencia mejora la estabilidad y disponibilidad del software.\\
+3. La arquitectura basada en microservicios y contenedores favorece la elasticidad y el despliegue continuo.\\
+4. Las herramientas de monitoreo y pruebas reactivas son fundamentales para mantener la calidad del sistema.\\
+5. La adopción de buenas prácticas reactivas es clave para enfrentar los retos actuales en el desarrollo de software distribuido.
+
+\section*{Bibliografía}
+
+Albahari, B., \& Albahari, J. (2021). \textit{Reactive Programming with RxJS 7: Build fast and efficient reactive systems in JavaScript using RxJS 7}. Packt Publishing.\\
+
+Bonér, J., Farley, D., Kuhn, R., \& Thompson, M. (2014). \textit{The Reactive Manifesto}. Retrieved from \url{https://www.reactivemanifesto.org}\\
+
+Pautasso, C., Alonso, G., \& Reiser, M. (2020). \textit{Microservices: Yesterday, Today, and Tomorrow}. Springer International Publishing. https://doi.org/10.1007/978-3-030-32406-2\_3\\
+
+Richardson, C. (2019). \textit{Microservices patterns: With examples in Java}. Manning Publications.\\
+
+
+\end{document}
